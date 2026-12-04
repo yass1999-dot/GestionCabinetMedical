@@ -37,7 +37,7 @@ class Patient (User):
         verbose_name = "Patient"
         verbose_name_plural = "Patients"
     def __str__(self):
-                return f'{self.first_name} {self.last_name}'    
+                return f'P. {self.first_name} {self.last_name}'    
 class Speciality(models.Model):
     name= models.CharField(max_length=50, blank=False)
     created_at=models.DateTimeField(auto_now_add=True)

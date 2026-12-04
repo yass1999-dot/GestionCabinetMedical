@@ -16,6 +16,8 @@ class Appointment(models.Model):
         )
     ]
 )
+    def __str__(self):
+        return f'{self.reason}'
     class Status(models.TextChoices):
         Pending="Pending","En attente"
         Confirmed="Confirmed","Confirmé"
@@ -30,7 +32,7 @@ class Appointment(models.Model):
     appointment_date=models.DateTimeField(blank=False)
     def clean(self):
         modified_date = self._state.adding or (
-            Appointment.object.filter(pk=self.pk,
+            Appointment.objects.filter(pk=self.pk,
                                       appointment_date=self.appointment_date).exists())
         
         if modified_date and self.appointment_date<= timezone.now():
